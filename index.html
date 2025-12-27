@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <title>زهراء 🤍</title>
+
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      font-family: 'Cairo', sans-serif;
+      background: linear-gradient(135deg, #1f1c2c, #928dab);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      text-align: center;
+    }
+
+    .scene {
+      width: 420px;
+      height: 520px;
+      perspective: 1000px;
+    }
+
+    .card {
+      width: 100%;
+      height: 100%;
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 1s;
+    }
+
+    .card.flipped {
+      transform: rotateY(180deg);
+    }
+
+    .card-face {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      backface-visibility: hidden;
+      background: rgba(0, 0, 0, 0.45);
+      border-radius: 20px;
+      padding: 35px 30px;
+      box-sizing: border-box;
+    }
+
+    .front {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .back {
+      transform: rotateY(180deg);
+      overflow-y: auto;
+    }
+
+    h1 {
+      font-size: 40px;
+      margin-bottom: 15px;
+    }
+
+    p {
+      font-size: 17px;
+      line-height: 1.8;
+      margin-bottom: 20px;
+    }
+
+    button {
+      width: 190px;
+      padding: 12px;
+      margin: 8px auto;
+      font-size: 15px;
+      border-radius: 25px;
+      border: none;
+      cursor: pointer;
+      transition: 0.3s;
+      display: block;
+    }
+
+    .start {
+      background: #ffb6c1;
+      color: black;
+    }
+
+    .start:hover {
+      transform: scale(1.05);
+    }
+
+    .forgive {
+      background: #ffb6c1;
+      color: black;
+    }
+
+    .mad {
+      background: #ef233c;
+      color: white;
+    }
+
+    .response {
+      margin-top: 20px;
+      font-size: 18px;
+      color: #ffe4e1;
+      display: none;
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="scene">
+  <div class="card" id="card">
+
+    <!-- FRONT -->
+    <div class="card-face front">
+      <h1>زهراء 🤍</h1>
+      <p>
+        قبل أي كلام…  
+        يارب تكوني هديتي كده وان شاء الله يعني تكوني احسن دلوقتي 
+        يلا لفي الكارت بسرعه 
+      </p>
+      <button class="start" onclick="flipCard()">Roll</button>
+    </div>
+
+    <!-- BACK -->
+    <div class="card-face back">
+      <h1>زهراء 🤍</h1>
+
+      <p>
+        عشان بقا انتي مش عايزه تتكلمي وتاخدي وقتك تهدي كده  
+        فا قولت اعمل دي يمكن تهديكي شويه  
+        والله مش عارف اسيبك كده  
+        ومش مستعد اسيبك لدماغك لوحدك  
+        ولو ده مهداكيش هعمل مليون واحد غيره  
+        وهعمل أي حاجه غير ده عشان تهدي  
+        يمكن تصرفاتي مش أحسن حاجه  
+        بس وعد دي آخر مره 
+        عشان ده لو حصل تاني مني يبقي انا مش قد كلامي ولا اني قد انك تكوني معايا  
+        خلاص بقا يا ظاظا ❤️
+      </p>
+
+      <button class="forgive" onclick="forgive()">
+        (يارب تحجي) سامحتك
+      </button>
+
+      <button class="mad" onclick="stillMad()">
+        لسه زعلانة
+      </button>
+
+      <div id="response" class="response"></div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+  function flipCard() {
+    document.getElementById("card").classList.add("flipped");
+  }
+
+  function forgive() {
+    const res = document.getElementById("response");
+    res.style.display = "block";
+    res.innerHTML =
+     " زي ما قولت فوق والله وعد مفيش حاجه من اللي حصل ده هيحصل تاني هو انا عندي كام زهراء يعني ❤️";
+  }
+
+  function stillMad() {
+    const res = document.getElementById("response");
+    res.style.display = "block";
+    res.innerHTML =
+      "ماشي حقك…<br>وأنا مش هزهق علي فكرة<br>هفضل وراكي وراكي ❤️";
+  }
+</script>
+
+</body>
+</html>
